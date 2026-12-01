@@ -35,7 +35,7 @@ Choose-Your-Own-Adventure-AI/
 
 - Python 3.12+
 - Node.js 18+
-- An [OpenAI API key](https://platform.openai.com/api-keys)
+- An Gemini API key
 
 ### Backend Setup
 
