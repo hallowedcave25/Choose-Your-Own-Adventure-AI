@@ -6,7 +6,7 @@ An AI-powered interactive storytelling game where players navigate through dynam
 
 - **Backend**: Python / FastAPI with SQLAlchemy ORM and LangChain for AI integration
 - **Frontend**: React + Vite
-- **AI**: OpenAI GPT-4o-mini for story generation
+- **AI**: Google Gemini gemini-3-flash-preview for story generation
 - **Database**: SQLite (dev) / PostgreSQL (prod)
 
 ## 📁 Project Structure
