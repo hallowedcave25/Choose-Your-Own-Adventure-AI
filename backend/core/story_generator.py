@@ -4,6 +4,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
+from core.config import settings
 from core.prompts import STORY_PROMPT
 from models.story import Story, StoryNode
 from core.models import StoryLLMResponse, StoryNodeLLM
@@ -22,7 +23,19 @@ class StoryGenerator:
         if openai_api_key and serviceurl:
             return ChatOpenAI(model="gpt-4o-mini", api_key=openai_api_key, base_url=serviceurl)
 
-        return ChatOpenAI(model="gpt-4o-mini")
+        gemini_api_key = os.getenv("GEMINI_API_KEY") or settings.GEMINI_API_KEY
+        if gemini_api_key:
+            return ChatOpenAI(
+                model="gemini-3-flash-preview",
+                api_key=gemini_api_key,
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+            )
+
+        api_key = os.getenv("OPENAI_API_KEY") or settings.OPENAI_API_KEY
+        if api_key:
+            return ChatOpenAI(model="gpt-4o-mini", api_key=api_key)
+
+        raise ValueError("Neither GEMINI_API_KEY nor OPENAI_API_KEY is configured")
 
     @classmethod
     def generate_story(cls, db: Session, session_id: str, theme: str = "fantasy")-> Story:

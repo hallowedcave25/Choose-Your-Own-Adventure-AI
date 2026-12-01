@@ -51,7 +51,7 @@ source .venv/bin/activate  # Linux/Mac
 pip install -r requirements.txt
 
 # Configure environment
-cp .env.example .env
+cp .env .env
 # Edit .env and add your OPENAI_API_KEY
 
 # Run the server

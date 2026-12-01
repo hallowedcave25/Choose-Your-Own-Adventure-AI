@@ -23,7 +23,7 @@ FastAPI backend that generates interactive branching stories using OpenAI's GPT-
 pip install -r requirements.txt
 
 # Configure environment
-cp .env.example .env
+cp .env .env
 # Add your OPENAI_API_KEY to .env
 
 # Run
